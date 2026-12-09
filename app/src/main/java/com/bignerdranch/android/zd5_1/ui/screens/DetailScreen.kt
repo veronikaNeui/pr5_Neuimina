@@ -29,19 +29,20 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.bignerdranch.android.zd5_1.data.SpecialtiesList
+import com.bignerdranch.android.zd5_1.data.ProductsList
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailScreen(
-    specialtyId: Int,
+    productId: Int,
     navController: NavHostController
 ) {
-    val specialty = SpecialtiesList.find { it.id == specialtyId } ?: SpecialtiesList.first()
+    val product = ProductsList.find { it.id == productId } ?: ProductsList.first()
     val context = LocalContext.current
     val scrollState = rememberScrollState()
 
@@ -49,7 +50,7 @@ fun DetailScreen(
         modifier = Modifier.safeDrawingPadding(),
         topBar = {
             TopAppBar(
-                title = { Text(text = "Детали специальности") },
+                title = { Text(text = "Карточка товара") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(
@@ -74,33 +75,44 @@ fun DetailScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = specialty.title,
+                text = product.title,
                 style = MaterialTheme.typography.headlineSmall
             )
 
             Text(
-                text = "Код специальности: ${specialty.code}",
-                style = MaterialTheme.typography.titleMedium,
+                text = "Цена: ${product.price}",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
 
             Text(
-                text = "Квалификация: ${specialty.qualification}",
+                text = "Рейтинг покупателей: ${product.rating} / 5.0",
                 style = MaterialTheme.typography.bodyLarge
             )
 
             Text(
-                text = "Срок обучения: ${specialty.duration}",
+                text = "Категория: ${product.category}",
                 style = MaterialTheme.typography.bodyLarge
             )
 
             Text(
-                text = "Описание программы:",
+                text = "Продавец: ${product.seller}",
+                style = MaterialTheme.typography.bodyLarge
+            )
+
+            Text(
+                text = if (product.inStock) "Наличие: В наличии на складе" else "Наличие: Под заказ",
+                style = MaterialTheme.typography.bodyLarge
+            )
+
+            Text(
+                text = "Описание товара:",
                 style = MaterialTheme.typography.titleMedium
             )
 
             Text(
-                text = specialty.description,
+                text = product.description,
                 style = MaterialTheme.typography.bodyMedium
             )
 
@@ -120,18 +132,18 @@ fun DetailScreen(
                     contentDescription = "Позвонить"
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Позвонить в приемную комиссию")
+                Text(text = "Связаться с продавцом")
             }
         }
     }
 }
 
-@Preview(showBackground = true, name = "Экран деталей")
+@Preview(showBackground = true, name = "Детали товара")
 @Composable
 fun DetailScreenPreview() {
     MaterialTheme(colorScheme = lightColorScheme()) {
         DetailScreen(
-            specialtyId = 1,
+            productId = 1,
             navController = rememberNavController()
         )
     }

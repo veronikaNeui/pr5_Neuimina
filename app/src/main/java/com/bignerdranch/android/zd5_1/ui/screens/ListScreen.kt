@@ -33,21 +33,26 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.bignerdranch.android.zd5_1.data.SpecialtiesList
-import com.bignerdranch.android.zd5_1.data.Specialty
+import com.bignerdranch.android.zd5_1.data.Product
+import com.bignerdranch.android.zd5_1.data.ProductsList
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ListScreen(navController: NavHostController, isDark: Boolean, onToggleTheme: () -> Unit) {
+fun ListScreen(
+    navController: NavHostController,
+    isDark: Boolean,
+    onToggleTheme: () -> Unit
+) {
     Scaffold(
         modifier = Modifier.safeDrawingPadding(),
         topBar = {
             TopAppBar(
-                title = { Text(text = "Каталог ИТ-специальностей") },
+                title = { Text(text = "Маркетплейс: Каталог") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -71,9 +76,7 @@ fun ListScreen(navController: NavHostController, isDark: Boolean, onToggleTheme:
                             contentDescription = "Сменить тему"
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = if (isDark) "Светлая тема" else "Темная тема"
-                        )
+                        Text(text = if (isDark) "Светлая тема" else "Темная тема")
                     }
                 }
             }
@@ -85,11 +88,11 @@ fun ListScreen(navController: NavHostController, isDark: Boolean, onToggleTheme:
                 .padding(innerPadding)
                 .padding(horizontal = 8.dp)
         ) {
-            items(SpecialtiesList) { spec ->
-                SpecialtyCard(
-                    specialty = spec,
+            items(ProductsList) { item ->
+                ProductCard(
+                    product = item,
                     onClick = {
-                        navController.navigate("detail/${spec.id}")
+                        navController.navigate("detail/${item.id}")
                     }
                 )
             }
@@ -98,8 +101,8 @@ fun ListScreen(navController: NavHostController, isDark: Boolean, onToggleTheme:
 }
 
 @Composable
-fun SpecialtyCard(
-    specialty: Specialty,
+fun ProductCard(
+    product: Product,
     onClick: () -> Unit
 ) {
     Card(
@@ -111,25 +114,35 @@ fun SpecialtyCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = specialty.title,
+                text = product.title,
                 style = MaterialTheme.typography.titleMedium
             )
+            Spacer(modifier = Modifier.height(6.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = product.price,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = "рейтинг: ${product.rating}",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Код специальности: ${specialty.code}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = "Квалификация: ${specialty.qualification}",
+                text = "Категория: ${product.category}",
                 style = MaterialTheme.typography.bodySmall
             )
         }
     }
 }
 
-@Preview(showBackground = true, name = "Главный экран (Светлая тема)")
+@Preview(showBackground = true, name = "Список товаров (Светлая)")
 @Composable
 fun ListScreenPreview() {
     MaterialTheme(colorScheme = lightColorScheme()) {
@@ -143,7 +156,7 @@ fun ListScreenPreview() {
 
 @Preview(
     showBackground = true,
-    name = "Главный экран (Темная тема)",
+    name = "Список товаров (Темная)",
     uiMode = Configuration.UI_MODE_NIGHT_YES
 )
 @Composable

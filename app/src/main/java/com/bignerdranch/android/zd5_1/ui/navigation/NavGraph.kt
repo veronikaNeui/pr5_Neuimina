@@ -24,7 +24,7 @@ fun AppNavHost(
         composable("detail/{id}") { backStackEntry ->
             val id = backStackEntry.arguments?.getString("id")?.toIntOrNull() ?: 0
             DetailScreen(
-                specialtyId = id,
+                productId = id,
                 navController = navController
             )
         }
